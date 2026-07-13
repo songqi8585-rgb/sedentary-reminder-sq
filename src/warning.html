@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>即将休息</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #1C1C24;
+      --text-primary: #E8E8EC;
+      --text-secondary: #8E8E96;
+      --text-tertiary: #5A5A62;
+      --accent-warn: #E8A55A;
+      --accent-danger: #E85A5A;
+    }
+    body {
+      font-family: -apple-system, "SF Pro Text", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      overflow: hidden;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      width: 340px;
+      height: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid rgba(232, 165, 90, 0.15);
+      border-radius: 12px;
+    }
+    .hint {
+      font-size: 14px;
+      color: var(--text-secondary);
+      letter-spacing: 6px;
+    }
+    .countdown {
+      font-family: "SF Mono", "Consolas", monospace;
+      font-size: 56px;
+      font-weight: 200;
+      color: var(--accent-warn);
+      letter-spacing: 2px;
+      transition: color 0.3s;
+    }
+    .countdown.danger {
+      color: var(--accent-danger);
+    }
+    .sub-hint {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hint">即将休息</div>
+    <div class="countdown" id="countdown">10</div>
+    <div class="sub-hint">请保存当前工作</div>
+  </div>
+  <script>
+    const countdown = document.getElementById('countdown');
+    window.api.onWarningStart((seconds) => { countdown.textContent = seconds; });
+    window.api.onWarningTick((seconds) => {
+      countdown.textContent = seconds;
+      if (seconds <= 3) countdown.classList.add('danger');
+    });
+  </script>
+</body>
+</html>

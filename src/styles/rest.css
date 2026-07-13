@@ -1,0 +1,116 @@
+/* ============================================
+   久坐提醒SQ版 — 锁屏休息界面
+   调性：暗色渐变、半透明、呼吸光效
+   ============================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-deep: rgba(8, 8, 10, 0.82);
+  --bg-mid: rgba(15, 15, 20, 0.85);
+  --text-primary: #E8E8EC;
+  --text-secondary: #8E8E96;
+  --text-tertiary: #4A4A52;
+  --accent: #6E5AE8;
+  --accent-glow: rgba(110, 90, 232, 0.2);
+  --accent-soft: rgba(110, 90, 232, 0.06);
+}
+
+body {
+  font-family: -apple-system, "SF Pro Text", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  background: transparent;
+  color: var(--text-primary);
+  overflow: hidden;
+  cursor: default;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Overlay (semi-transparent) ---------- */
+.rest-overlay {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: radial-gradient(ellipse at center, var(--bg-mid) 0%, var(--bg-deep) 70%);
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---------- Glow Background ---------- */
+.glow-bg {
+  position: absolute;
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-soft) 0%, transparent 60%);
+  animation: breathe 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 0.7; transform: scale(1.1); }
+}
+
+/* ---------- Content ---------- */
+.rest-content {
+  display: flex; flex-direction: column; align-items: center; gap: 40px;
+  z-index: 1; position: relative;
+}
+
+/* ---------- Rest Hint ---------- */
+.rest-hint {
+  font-size: 16px; font-weight: 400; color: var(--text-secondary);
+  letter-spacing: 8px; opacity: 0;
+  animation: fadeIn 0.8s ease-out 0.3s forwards;
+}
+
+/* ---------- Countdown Ring ---------- */
+.countdown-ring {
+  position: relative; width: 280px; height: 280px;
+  display: flex; align-items: center; justify-content: center;
+}
+.ring-svg { position: absolute; top: 0; left: 0; transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.05); stroke-width: 4; }
+.ring-progress {
+  fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round;
+  filter: drop-shadow(0 0 10px var(--accent-glow));
+  transition: stroke-dashoffset 1s linear;
+}
+.countdown-text {
+  font-family: "SF Mono", "Consolas", "DIN Alternate", monospace;
+  font-size: 72px; font-weight: 700; color: var(--text-primary);
+  letter-spacing: 4px; z-index: 1;
+}
+
+/* ---------- Encouragement ---------- */
+.encouragement {
+  font-size: 20px; font-weight: 300; color: var(--text-secondary);
+  letter-spacing: 6px; text-align: center; max-width: 600px;
+  opacity: 0; animation: fadeUp 1s ease-out 0.8s forwards;
+}
+.encouragement:empty { display: none; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 0.9; transform: translateY(0); }
+}
+
+/* ---------- Bottom hint ---------- */
+.bottom-hint {
+  position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%);
+  font-size: 12px; color: var(--text-tertiary); letter-spacing: 2px;
+  opacity: 0; animation: fadeIn 1s ease-out 1.2s forwards;
+}
+
+/* ---------- Version mark ---------- */
+.version-mark {
+  position: fixed; top: 20px; right: 24px;
+  font-size: 10px; color: var(--text-tertiary); letter-spacing: 1px;
+  opacity: 0; animation: fadeIn 1s ease-out 1.5s forwards;
+}

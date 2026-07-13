@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>久坐提醒SQ版</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <div class="window-frame" id="windowFrame">
+    <!-- Titlebar -->
+    <div class="titlebar" id="titlebar">
+      <div class="titlebar-text">久坐提醒SQ版</div>
+      <div class="titlebar-controls">
+        <button class="titlebar-btn btn-minimize" onclick="window.api.minimizeWindow()">
+          <svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 5h10" stroke="currentColor" stroke-width="1.2"/></svg>
+        </button>
+        <button class="titlebar-btn btn-close" onclick="window.api.closeWindow()">
+          <svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 1l8 8M9 1l-8 8" stroke="currentColor" stroke-width="1.2"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Settings View -->
+    <div class="content" id="settingsView">
+      <div class="content-scroll">
+        <div class="header">
+          <div class="logo"><div class="logo-dot"></div></div>
+          <div class="header-title">久坐提醒SQ版</div>
+          <div class="header-subtitle">Sedentary Reminder SQ</div>
+        </div>
+
+        <div class="settings-section">
+          <div class="setting-row">
+            <div class="setting-label">
+              <div class="label-text">工作时长</div>
+              <div class="label-desc">专注工作的时间</div>
+            </div>
+            <div class="stepper">
+              <button class="num-btn num-dec" data-target="workMinutes">-</button>
+              <input type="number" id="workMinutes" value="45" min="1" max="180">
+              <span class="unit">分钟</span>
+              <button class="num-btn num-inc" data-target="workMinutes">+</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-label">
+              <div class="label-text">休息时长</div>
+              <div class="label-desc">屏幕锁定的时间</div>
+            </div>
+            <div class="stepper">
+              <button class="num-btn num-dec" data-target="restMinutes">-</button>
+              <input type="number" id="restMinutes" value="15" min="1" max="60">
+              <span class="unit">分钟</span>
+              <button class="num-btn num-inc" data-target="restMinutes">+</button>
+            </div>
+          </div>
+
+          <div class="setting-row check-row">
+            <div class="setting-label">
+              <div class="label-text">锁定键鼠</div>
+              <div class="label-desc">休息时屏蔽键盘和鼠标输入</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="blockInput" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row vertical">
+            <div class="setting-label">
+              <div class="label-text">鼓励语</div>
+              <div class="label-desc">休息时显示在屏幕上（可选）</div>
+            </div>
+            <input type="text" class="text-input" id="encouragement" placeholder="例：轻舟已过万重山" maxlength="50">
+          </div>
+        </div>
+
+        <div class="status-section" id="statusSection" style="display:none;">
+          <div class="status-badge" id="statusText">工作中</div>
+          <div class="countdown-large" id="countdownText">--:--</div>
+        </div>
+      </div>
+
+      <div class="content-fixed">
+        <div class="action-section">
+          <button class="btn-primary" id="btnStart">开始</button>
+          <div class="running-actions" id="runningActions" style="display:none;">
+            <button class="btn-secondary" id="btnStop">停止</button>
+            <button class="btn-secondary" id="btnCollapse">回到迷你窗口</button>
+          </div>
+        </div>
+
+        <div class="footer">
+          <span>SQ-V1.2</span>
+          <span class="footer-dot">·</span>
+          <span>久坐提醒SQ版</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mini View -->
+    <div class="mini-view" id="miniView" style="display:none;">
+      <div class="mini-drag-handle">
+        <div class="mini-dot" id="miniDot"></div>
+        <div class="mini-status" id="miniStatus">工作中</div>
+      </div>
+      <div class="mini-time" id="miniTime">45:00</div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

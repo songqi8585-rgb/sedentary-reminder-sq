@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>休息</title>
+  <link rel="stylesheet" href="styles/rest.css">
+</head>
+<body>
+  <div class="rest-overlay" id="restOverlay">
+    <div class="glow-bg"></div>
+    <div class="version-mark">SQ-V1.2</div>
+    <div class="rest-content">
+      <div class="rest-hint">该休息了</div>
+      <div class="countdown-ring">
+        <svg class="ring-svg" width="280" height="280" viewBox="0 0 280 280">
+          <circle class="ring-bg" cx="140" cy="140" r="130" />
+          <circle class="ring-progress" cx="140" cy="140" r="130" id="ringProgress" />
+        </svg>
+        <div class="countdown-text" id="countdownText">--:--</div>
+      </div>
+      <div class="encouragement" id="encouragementText"></div>
+      <div class="bottom-hint" id="bottomHint"></div>
+    </div>
+  </div>
+  <script src="js/rest.js"></script>
+</body>
+</html>

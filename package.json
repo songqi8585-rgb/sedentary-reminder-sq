@@ -1,0 +1,43 @@
+{
+  "name": "sedentary-reminder-pro",
+  "version": "1.2.0",
+  "description": "久坐提醒SQ版 - 宋麒定制版",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64",
+    "pack": "electron-builder --win --x64 --dir"
+  },
+  "author": "Fred x SQ",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "^25.0.0"
+  },
+  "dependencies": {
+    "koffi": "^2.9.0"
+  },
+  "build": {
+    "appId": "com.sq.sedentary-reminder",
+    "productName": "SedentaryReminderSQ",
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "files": [
+      "**/*",
+      "!build/**",
+      "!.*"
+    ],
+    "portable": {
+      "artifactName": "SedentaryReminderSQ-V${version}.exe"
+    }
+  }
+}
